@@ -1,4 +1,4 @@
-- # COSC 213 — Course Project
+# COSC 213 — Course Project
 
   **Okanagan College — Computer Science**
   **COSC 213: Web Development with LAMP**
@@ -87,21 +87,19 @@
   ## Planned Repository Structure
 
   ```
-  .
+  COSC213-CourseProject/
+  ├── .gitignore
   ├── README.md
-  ├── wordpress/
+  ├── wordpress-portfolio/
   │   ├── README.md
-  │   ├── config/
-  │   ├── database/
-  │   └── screenshots/
-  ├── lamp/
-  │   ├── README.md
-  │   ├── src/
-  │   ├── config/
-  │   ├── database/
-  │   └── screenshots/
-  └── documentation/
-      └── AI_DECLARATION.docx
+  │   └── src/
+  │       ├── assets/
+  │       └── css/
+  └── lamp-application/
+      ├── README.md
+      └── src/
+          ├── assets/
+          └── css/
   ```
 
   The repository structure may evolve throughout development.
