@@ -1,166 +1,343 @@
 # COSC 213 — Course Project
 
-  **Okanagan College — Computer Science**
-  **COSC 213: Web Development with LAMP**
-  **Fall 2026**
+**Okanagan College — Computer Science**
+**COSC 213: Web Development with LAMP**
+**Fall 2026**
 
-  ## Overview
+## Overview
 
-  This repository contains the final course project for COSC 213, consisting of two independently hosted websites deployed on Google Cloud Platform (GCP) Compute Engine.
+This repository contains the final course project for COSC 213, consisting of two independently hosted websites deployed on a shared Google Cloud Platform (GCP) Compute Engine instance.
 
-  The project demonstrates full-stack web development, content management systems, relational database design, Linux server administration, and secure cloud deployment using the LAMP stack.
+The project demonstrates full-stack web development, content management systems, relational database design, external API integration, automated data collection, Linux server administration, and secure cloud deployment using the LAMP stack.
 
-  ## Part 1 — Personal Portfolio
+| Project                  | Description                                                | Technology                       |
+| ------------------------ | ---------------------------------------------------------- | -------------------------------- |
+| GreyMeridian             | Personal and professional portfolio                        | WordPress, PHP, MySQL            |
+| Booty Bay Exchange (BBX) | World of Warcraft Forever auction house analytics platform | PHP, MySQL, JavaScript, REST API |
 
-  The individual portion of this project will involve migrating and adapting my existing personal portfolio, originally developed for COSC 219, into a WordPress-based website hosted on a LAMP server.
+Both websites are intended to remain functional and continue development beyond the completion of the course.
 
-  The objective is to build upon the existing portfolio's design, content, and functionality while integrating WordPress as a content management system. The website is intended to remain usable as a personal and professional portfolio beyond the completion of the course.
+## Part 1: GreyMeridian (Personal Portfolio)
 
-  **Original repository:** [COSC219 Portfolio](https://github.com/greymeridian/cosc219-site)
+The individual portion of this project will involve migrating and adapting my existing personal portfolio, originally developed for COSC 219, into a WordPress-based website hosted on a LAMP server.
 
-  ### Planned Features
+The objective is to build upon the existing portfolio's design, content, and functionality while integrating WordPress as a content management system.
 
-  - Migration of existing portfolio content and styling.
-  - Customized WordPress theme.
-  - Responsive navigation and page layouts.
-  - Academic and personal project showcases.
-  - Blog and development updates.
-  - Customized widgets and content blocks.
-  - Integration of a self-researched WordPress plugin or feature.
-  - Dedicated MySQL database.
-  - HTTPS deployment with automatic HTTP-to-HTTPS redirection.
+GreyMeridian is intended to serve as a permanent personal and professional portfolio, showcasing academic achievements, software development projects, technical skills, and ongoing development work.
 
-  **Live website:** TBD
-  **Development status:** Planning
+**Original repository:** [COSC219 Portfolio](https://github.com/greymeridian/cosc219-site)
 
-  ## Part 2 — Custom LAMP Web Application
+**COSC219 Portfolio Live Page** [COSC219 Live Portfolio](https://greymeridian.github.io/cosc219-site)
 
-  The second portion of the project will consist of a custom database-driven web application developed from scratch using PHP and MySQL.
 
-  The application topic and business workflow are currently under consideration.
 
-  ### Planned Technical Features
+### Planned Features
 
-  - Normalized relational database schema.
-  - User registration, authentication, and session management.
-  - Server-side authorization and record ownership enforcement.
-  - Full CRUD operations.
-  - Multi-table SQL JOIN queries.
-  - Dynamic search, filtering, and sorting.
-  - Aggregate queries and statistical summaries.
-  - Validated file uploads.
-  - MySQLi prepared statements.
-  - Input validation and XSS prevention.
-  - Post/Redirect/Get request handling.
-  - Responsive and consistent user interface.
-  - Secure HTTPS deployment.
+- Migration of existing portfolio content and styling.
+- Customized WordPress theme.
+- Responsive navigation and page layouts.
+- Academic, professional, and personal project showcases.
+- Blog and development updates.
+- Technical documentation and project write-ups.
+- Customized widgets and content blocks.
+- Integration of a self-researched WordPress plugin or feature.
+- Dedicated MySQL database.
+- Custom registered domain name.
+- HTTPS deployment with automatic HTTP-to-HTTPS redirection.
 
-  **Project title:** TBD
-  **Live website:** TBD
-  **Development status:** Planning
+**Project title:** GreyMeridian
+**Live website:** TBD
+**Development status:** Planning
 
-  ## Technology Stack
+## Part 2: Booty Bay Exchange (BBX)
 
-  | Technology                  | Purpose                             |
-  | --------------------------- | ----------------------------------- |
-  | Ubuntu Linux                | Server operating system             |
-  | Apache HTTP Server          | Web hosting and virtual hosts       |
-  | MySQL                       | Relational database management      |
-  | PHP                         | Server-side application development |
-  | WordPress                   | Content management system           |
-  | HTML5                       | Website structure                   |
-  | CSS3                        | Styling and responsive layouts      |
-  | JavaScript                  | Client-side functionality           |
-  | Google Cloud Compute Engine | Cloud hosting                       |
-  | FreeDNS                     | Domain name resolution              |
-  | OpenSSL / Certbot           | SSL/TLS certificate configuration   |
-  | Git & GitHub                | Version control                     |
+*Every copper counts.*
 
-  ## Deployment Architecture
+Booty Bay Exchange is an independent auction house monitoring and market intelligence platform for World of Warcraft Forever, developed from scratch using PHP, MySQL, HTML, CSS, and JavaScript.
 
-  Both websites are planned to operate on a shared Google Cloud Compute Engine instance using separate Apache name-based virtual hosts.
+The application aims to provide players with accessible auction house information, historical pricing trends, market statistics, personalized item watchlists, and trading performance analytics.
 
-  Each website will maintain its own document root, MySQL database, and dedicated database user.
+Auction house and item data will be retrieved through Blizzard's Battle.net API, subject to endpoint availability and applicable API usage requirements. Automated data collection will periodically retrieve and process auction house snapshots, allowing historical market information to be stored and analyzed within a relational database.
 
-  The server will use a reserved static external IPv4 address, with HTTP and HTTPS traffic permitted through the GCP firewall. MySQL will remain inaccessible from the public internet.
+Rather than simply displaying auction listings, Booty Bay Exchange aims to help players make informed purchasing, selling, and crafting decisions through historical market analysis and personalized trading tools.
 
-  ## Planned Repository Structure
+### Planned Application Features
 
-  ```
-  COSC213-CourseProject/
-  ├── .gitignore
-  ├── README.md
-  ├── wordpress-portfolio/
-  │   ├── README.md
-  │   └── src/
-  │       ├── assets/
-  │       └── css/
-  └── lamp-application/
-      ├── README.md
-      └── src/
-          ├── assets/
-          └── css/
-  ```
+#### Auction House Monitoring
 
-  The repository structure may evolve throughout development.
+- Automated auction house data collection.
+- Searchable item and market database.
+- Item metadata and icon integration.
+- Auction listing and available quantity summaries.
+- Minimum, maximum, median, and average unit prices.
+- Market and auction house filtering.
+- Data freshness and collection timestamps.
 
-  ## Project Progress
+#### Historical Market Analytics
 
-  ### Infrastructure
+- Historical item price tracking.
+- Interactive price history charts.
+- Market supply and availability trends.
+- Percentage-based price comparisons.
+- Historical market statistics.
+- Identification of significant price fluctuations.
 
-  - Local LAMP development environment
-  - Local WordPress testing environment
-  - GCP server preparation
-  - Static external IPv4 address verification
-  - FreeDNS configuration
-  - Apache virtual host configuration
-  - SSL/TLS certificate configuration
-  - Production database configuration
+#### User Accounts and Personalization
 
-  ### Part 1 — WordPress Portfolio
+- User registration and authentication.
+- Personalized market dashboards.
+- Custom item watchlists.
+- Configurable buying and selling price targets.
+- Saved market preferences.
+- Private trading records.
 
-  - Portfolio migration
-  - WordPress deployment
-  - Theme customization
-  - Navigation and content migration
-  - Widget and plugin integration
-  - Testing and verification
+#### Trading Ledger
 
-  ### Part 2 — Custom LAMP Application
+- Record purchases and sales.
+- Track item quantities and transaction prices.
+- Calculate acquisition costs and sales revenue.
+- Calculate realized profits and losses.
+- Search, filter, and sort transaction history.
+- Upload transaction screenshots.
+- Generate personal trading performance summaries.
 
-  - Project concept selection
-  - Requirements analysis
-  - Database design
-  - Application development
-  - Authentication and authorization
-  - Security implementation
-  - Cloud deployment
-  - Testing and verification
+### Planned Technical Features
 
-  ### Documentation
+- Normalized relational database schema.
+- Primary and foreign key constraints.
+- User registration, authentication, and session management.
+- Server-side authorization and record ownership enforcement.
+- Full CRUD operations for user-managed records.
+- Multi-table SQL JOIN queries.
+- Dynamic search, filtering, and sorting.
+- Aggregate queries and statistical summaries.
+- Validated file uploads.
+- MySQLi prepared statements.
+- Input validation and XSS prevention.
+- Post/Redirect/Get request handling.
+- REST API integration using PHP cURL.
+- OAuth 2.0 API authentication.
+- JSON response processing.
+- Automated data collection using scheduled PHP scripts.
+- Historical market data aggregation.
+- Responsive and consistent user interface.
+- Secure HTTPS deployment.
 
-  - Website-specific README files
-  - Database backups
-  - Deployment screenshots
-  - AI use declaration
-  - Final submission archive
+### Self-Researched Technical Features
 
-  ## Security
+The primary self-researched component of Booty Bay Exchange will be external REST API integration and automated market data collection.
 
-  Database credentials, private keys, production configuration secrets, and other sensitive information will not be committed to this repository.
+This will involve researching and implementing:
 
-  Application security will be implemented through least-privilege database accounts, prepared statements, password hashing, session management, server-side authorization, input validation, output escaping, and encrypted HTTPS connections.
+- Battle.net API authentication using OAuth 2.0.
+- Retrieval and processing of auction house data.
+- Automated background execution using Linux cron.
+- Efficient storage and aggregation of historical market data.
+- API error handling and rate limit management.
+- Interactive visualization of historical market statistics.
 
-  ## Generative AI Declaration
+### Future Development
 
-  Generative AI tools may be used throughout this project to assist with planning, server configuration, technical research, debugging, and implementation.
+Following completion of the course, Booty Bay Exchange may be expanded to include:
 
-  All applicable AI usage, student contributions, verification procedures, and interaction history will be documented in accordance with the COSC 213 course project requirements.
+- Automated price alerts and notifications.
+- Cross-market price comparisons.
+- Profession and crafting profitability calculators.
+- Material acquisition and shopping list optimization.
+- Market opportunity identification.
+- Advanced trading performance analytics.
+- In-game addon integration.
+- Additional regional market support.
 
-  ## Author
+**Project title:** Booty Bay Exchange (BBX)
+**Live website:** TBD
+**Development status:** Planning
 
-  **Ronald James Lachlan Lorette** *300294189*
+## Technology Stack
 
-  Computer Science — Okanagan College
+| **Technology**              | **Purpose**                                      |
+| --------------------------- | ------------------------------------------------ |
+| Ubuntu Linux                | Server operating system                          |
+| Apache HTTP Server          | Web hosting and virtual hosts                    |
+| MySQL                       | Relational database management                   |
+| PHP                         | Server-side application development              |
+| MySQLi                      | PHP database connectivity                        |
+| WordPress                   | Content management system                        |
+| HTML5                       | Website structure                                |
+| CSS3                        | Styling and responsive layouts                   |
+| JavaScript                  | Client-side functionality and data visualization |
+| JSON                        | Structured API data exchange                     |
+| REST API                    | External game and market data retrieval          |
+| OAuth 2.0                   | External API authentication                      |
+| Battle.net API              | Planned auction house and item data source       |
+| cURL                        | Server-side HTTP requests                        |
+| Cron                        | Automated data collection                        |
+| Google Cloud Compute Engine | Cloud hosting                                    |
+| FreeDNS                     | Application domain name resolution               |
+| Custom domain               | Professional portfolio domain                    |
+| OpenSSL / Certbot           | SSL/TLS certificate configuration                |
+| Git & GitHub                | Version control                                  |
 
-  GitHub: [greymeridian](https://github.com/greymeridian)
+## Deployment Architecture
+
+Both websites are planned to operate on a shared Google Cloud Compute Engine instance using separate Apache name-based virtual hosts.
+
+GreyMeridian will use a custom registered domain name, while Booty Bay Exchange will use an existing FreeDNS subdomain.
+
+Each website will maintain its own document root, MySQL database, and dedicated database user.
+
+The server will use a reserved static external IPv4 address, with HTTP and HTTPS traffic permitted through the GCP firewall. MySQL will remain inaccessible from the public internet.
+
+### Server Infrastructure
+
+| Component        | Configuration                  |
+| ---------------- | ------------------------------ |
+| Cloud provider   | Google Cloud Platform          |
+| Compute service  | Google Compute Engine          |
+| Machine type     | e2-micro                       |
+| Operating system | Ubuntu 26.04.1 LTS             |
+| CPU              | 2 shared vCPUs                 |
+| Physical memory  | 1 GB                           |
+| Swap             | 2 GiB                          |
+| Storage          | 30 GB Standard Persistent Disk |
+| Region           | us-west1                       |
+| Web server       | Apache HTTP Server             |
+| Database server  | MySQL                          |
+| PHP execution    | Native Apache PHP module       |
+| SSL/TLS          | Let's Encrypt / Certbot        |
+
+### Booty Bay Exchange Data Collection
+
+Market data collection will operate independently of incoming website requests.
+
+Scheduled PHP scripts will retrieve auction house data from the Battle.net API, process the returned JSON responses, aggregate market statistics, and store historical observations in MySQL.
+
+The web application will retrieve stored market information from MySQL rather than repeatedly querying the external API for individual page requests.
+
+Historical data will primarily consist of aggregated item-level market statistics to limit database growth and resource consumption.
+
+## Planned Repository Structure
+
+```
+COSC213-CourseProject/
+├── .gitignore
+├── README.md
+├── GreyMeridian/
+│   ├── README.md
+│   └── src/
+│       ├── assets/
+│       └── css/
+└── BootyBayExchange/
+    ├── README.md
+    └── src/
+        ├── assets/
+        └── css/
+```
+
+The repository structure may evolve throughout development.
+
+## Project Progress
+
+### Infrastructure
+
+- Local LAMP development environment
+- Local WordPress testing environment
+- GCP LAMP environment preparation
+- Persistent swap configuration
+- Apache SSL and rewrite module configuration
+- Certbot installation and integration
+- Static external IPv4 address verification
+- GCP firewall verification
+- Custom portfolio domain registration
+- Production DNS configuration
+- Apache virtual host configuration
+- SSL/TLS certificate configuration
+- Production database configuration
+
+### Part 1: GreyMeridian (Personal Portfolio)
+
+- Project concept selection
+- Portfolio migration
+- WordPress deployment
+- Theme customization
+- Navigation and content migration
+- Widget and plugin integration
+- Responsive design verification
+- Cloud deployment
+- Testing and verification
+
+### Part 2: Booty Bay Exchange (WoW Forever Auction Scanner)
+
+- Project concept selection
+- Application naming
+- Requirements analysis
+- Battle.net API research and verification
+- API client registration
+- Database design
+- Automated market data collection
+- Historical data aggregation
+- Item and market browser
+- Market statistics and visualization
+- User registration and authentication
+- Authorization and ownership enforcement
+- Personalized watchlists
+- Trading ledger
+- Transaction screenshot uploads
+- Security implementation
+- Responsive interface development
+- Cloud deployment
+- Testing and verification
+
+### Documentation
+
+- Website-specific README files
+- Database schema documentation
+- API integration documentation
+- Deployment documentation
+- Database backups
+- Deployment screenshots
+- AI use declaration
+- Final submission archive
+
+## Security
+
+Database credentials, API client credentials, OAuth access tokens, private keys, production configuration secrets, and other sensitive information will not be committed to this repository.
+
+Application security will be implemented through least-privilege database accounts, prepared statements, password hashing, session management, server-side authorization, input validation, output escaping, validated file uploads, and encrypted HTTPS connections.
+
+External API authentication and data collection will be handled server-side to prevent exposure of confidential API credentials to client applications.
+
+User-managed records will be protected through server-side ownership verification, ensuring that users cannot access or modify another user's private watchlists, preferences, or trading records.
+
+## Data Accuracy and Limitations
+
+Booty Bay Exchange will provide market information based on periodically collected auction house snapshots.
+
+Displayed prices and quantities may not reflect instantaneous in-game market conditions. Data freshness will depend on external API availability, upstream refresh intervals, and successful scheduled data collection.
+
+Historical auction listing data represents advertised prices and available quantities rather than confirmed sales. Removed auction listings will not automatically be classified as completed transactions, as listings may also expire or be cancelled.
+
+API availability, supported endpoints, data retention requirements, and usage restrictions will be verified before production implementation.
+
+## Generative AI Declaration
+
+Generative AI tools may be used throughout this project to assist with planning, server configuration, technical research, debugging, and implementation.
+
+All applicable AI usage, student contributions, verification procedures, and interaction history will be documented in accordance with the COSC 213 course project requirements.
+
+## Disclaimer
+
+Booty Bay Exchange is an independent, unofficial community project and is not affiliated with, endorsed by, or operated by Blizzard Entertainment.
+
+World of Warcraft, Warcraft-related names, and associated intellectual property belong to their respective owners.
+
+External game data and assets will be used subject to applicable licensing and API usage requirements.
+
+## Author
+
+**Ronald James Lachlan Lorette**
+*300294189*
+
+Computer Science — Okanagan College
+
+GitHub: [greymeridian](https://github.com/greymeridian)
