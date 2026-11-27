@@ -51,7 +51,7 @@ GreyMeridian is intended to serve as a permanent personal and professional portf
 
 ## Part 2: Booty Bay Exchange (BBX)
 
-*Every copper counts.*
+*Time is money, friend!*
 
 Booty Bay Exchange is an independent auction house monitoring and market intelligence platform for World of Warcraft Forever, developed from scratch using PHP, MySQL, HTML, CSS, and JavaScript.
 
