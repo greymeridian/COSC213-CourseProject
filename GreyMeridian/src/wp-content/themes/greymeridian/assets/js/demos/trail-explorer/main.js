@@ -1,5 +1,11 @@
-import { TrailRegistry } from "./registry.js";
-import { TRAIL_DATA } from "./registry-data.js";
+import {
+    TRAILS,
+    openTrails,
+    sortedByDistance,
+    steepness,
+    steepestTrail as getSteepestTrail,
+    report
+} from "./catalog.js";
 import {
     addTrail,
     findAction,
@@ -29,15 +35,6 @@ const clearButton = document.querySelector("#clear-saved-trails");
 
 trackerError.setAttribute("tabindex", "-1");
 
-const catalog = TrailRegistry.fromData(TRAILS.map(row => {
-    const registryRow = TRAIL_DATA.find(trail => trail.name === row.name);
-
-    if (registryRow && "surface" in registryRow) {
-        return { ...row, surface: registryRow.surface };
-    }
-
-    return row;
-}));
 
 const overview = report(TRAILS);
 document.querySelector("#total-trails").textContent = overview.total;
@@ -147,13 +144,10 @@ function renderResults() {
         matches = sortedByDistance(matches);
     }
 
-    const matchingRegistry = new TrailRegistry(
-        matches.map(row => catalog.find(row.name))
-    );
-    const steepest = matchingRegistry.steepest;
+    const steepest = getSteepestTrail(matches);
 
     steepestTrail.textContent = steepest
-        ? `${steepest.name} (${steepest.steepness} m/km)`
+        ? `${steepest.name} (${steepness(steepest)} m/km)`
         : "—";
 
     resultList.textContent = "";
@@ -165,8 +159,7 @@ function renderResults() {
 
     resultCount.textContent = `Showing ${matches.length} of ${TRAILS.length} trails.`;
 
-    matches.forEach(row => {
-        const trail = matchingRegistry.find(row.name);
+    matches.forEach(trail => {
         const item = document.createElement("li");
         const description = document.createElement("div");
 
@@ -176,7 +169,7 @@ function renderResults() {
         const details = document.createElement("span");
         details.className = "catalog-details";
 
-        const status = row.closed ? "Closed" : "Open";
+        const status = trail.closed ? "Closed" : "Open";
         const surface = trail.surface ? ` · ${trail.surface}` : "";
         details.textContent = `${trail.km} km · ${trail.rating} · ${status}${surface}`;
 
@@ -188,7 +181,7 @@ function renderResults() {
         saveButton.setAttribute("aria-label", `Add ${trail.name} to my list`);
 
         saveButton.addEventListener("click", () => {
-            saveNewTrail(trail.name, trail.km, row.closed);
+            saveNewTrail(trail.name, trail.km, trail.closed);
         });
 
         item.append(description, saveButton);

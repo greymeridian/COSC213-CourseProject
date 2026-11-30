@@ -48,26 +48,12 @@ function greymeridian_demo_assets() {
     }
 
     if (is_page_template('templates/trail-explorer.php')) {
-        wp_enqueue_script(
-            'greymeridian-trail-catalog',
-            get_theme_file_uri($base . 'trail-explorer/catalog-data.js'),
-            [],
-            null,
-            true
-        );
 
-        wp_enqueue_script(
-            'greymeridian-trail-analysis',
-            get_theme_file_uri($base . 'trail-explorer/analysis.js'),
-            ['greymeridian-trail-catalog'],
-            null,
-            true
-        );
 
         wp_enqueue_script(
             'greymeridian-trail-main',
             get_theme_file_uri($base . 'trail-explorer/main.js'),
-            ['greymeridian-trail-analysis'],
+            [],
             null,
             true
         );
