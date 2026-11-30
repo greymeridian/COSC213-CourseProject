@@ -1,12 +1,33 @@
-/*
-  Provided — the wiring that turns your functions into a playable game.
+import {
+    STARTING_LIVES,
+    normalizeGuess,
+    alreadyGuessed,
+    isCorrect,
+    livesAfterGuess,
+    scoreFor,
+    statusMessage,
+    gradeFor,
+    revealWord,
+    hasWon
+} from "./game.js";
 
-  Read it. Every line calls something you wrote in game.js, and it uses
-  addEventListener, which is Lecture 14. You are not asked to change it,
-  but Part C asks you to answer two questions about it.
-*/
+const WORDS = [
+    "otter",
+    "kelowna",
+    "gravel",
+    "summit",
+    "trestle",
+    "canyon"
+];
 
-const WORDS = "otter kelowna gravel summit trestle canyon";
+const elements = {
+    word: document.querySelector("#word"),
+    status: document.querySelector("#status"),
+    result: document.querySelector("#result"),
+    guess: document.querySelector("#guess"),
+    form: document.querySelector("#guess-form"),
+    newGame: document.querySelector("#new-game")
+};
 
 let word = "";
 let guessedLetters = "";
@@ -14,76 +35,66 @@ let lives = STARTING_LIVES;
 let over = false;
 
 function pickWord() {
-  // No arrays yet, so the words live in one string and we slice one out.
-  const count = 6;
-  const n = Math.floor(Math.random() * count);
-  let start = 0;
-  let index = 0;
-  while (index < n) {              // a loop — Lecture 9. Read, don't copy yet.
-    start = WORDS.indexOf(" ", start) + 1;
-    index++;
-  }
-  const end = WORDS.indexOf(" ", start);
-  return end === -1 ? WORDS.slice(start) : WORDS.slice(start, end);
+    return WORDS[Math.floor(Math.random() * WORDS.length)];
 }
 
 function render() {
-  document.querySelector("#word").textContent = revealWord(word, guessedLetters);
-  document.querySelector("#status").textContent =
-    statusMessage(word, guessedLetters, lives);
+    elements.word.textContent = revealWord(word, guessedLetters);
+    elements.status.textContent = statusMessage(word, guessedLetters, lives);
 
-  const result = document.querySelector("#result");
-  if (!over) { result.textContent = ""; return; }
+    if (!over) {
+        elements.result.textContent = "";
+        return;
+    }
 
-  if (hasWon(word, guessedLetters)) {
-    const score = scoreFor(word, lives);
-    result.textContent = `Score ${score} — grade ${gradeFor(score)}.`;
-  } else {
-    result.textContent = "Better luck next time.";
-  }
+    if (hasWon(word, guessedLetters)) {
+        const score = scoreFor(word, lives);
+        elements.result.textContent = `Score ${score} — grade ${gradeFor(score)}.`;
+    } else {
+        elements.result.textContent = "Better luck next time.";
+    }
 }
 
 function newGame() {
-  word = pickWord();
-  guessedLetters = "";
-  lives = STARTING_LIVES;
-  over = false;
-  document.querySelector("#guess").value = "";
-  render();
+    word = pickWord();
+    guessedLetters = "";
+    lives = STARTING_LIVES;
+    over = false;
+    elements.guess.value = "";
+    render();
 }
 
 function submitGuess(raw) {
-  if (over) return;
+    if (over) return;
 
-  if (!isValidGuess(raw)) {
-    document.querySelector("#result").textContent = "Enter a single letter.";
-    return;
-  }
+    const letter = normalizeGuess(raw);
 
-  const letter = normalizeGuess(raw);
+    if (!letter) {
+        elements.result.textContent = "Enter a single letter.";
+        return;
+    }
 
-  if (alreadyGuessed(letter, guessedLetters)) {
-    document.querySelector("#result").textContent = `You already tried "${letter}".`;
-    return;
-  }
+    if (alreadyGuessed(letter, guessedLetters)) {
+        elements.result.textContent = `You already tried "${letter}".`;
+        return;
+    }
 
-  const correct = isCorrect(letter, word);
-  guessedLetters = guessedLetters + letter;
-  lives = livesAfterGuess(lives, correct);
-  //lives = livesAfterGuess(lives, correct);
-  //guessedLetters = guessedLetters + letter;
-  over = lives <= 0 || hasWon(word, guessedLetters);
+    const correct = isCorrect(letter, word);
 
-  render();
+    guessedLetters += letter;
+    lives = livesAfterGuess(lives, correct);
+    over = lives <= 0 || hasWon(word, guessedLetters);
+
+    render();
 }
 
-document.querySelector("#guess-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  submitGuess(document.querySelector("#guess").value);
-  document.querySelector("#guess").value = "";
-  document.querySelector("#guess").focus();
+elements.form.addEventListener("submit", event => {
+    event.preventDefault();
+    submitGuess(elements.guess.value);
+    elements.guess.value = "";
+    elements.guess.focus();
 });
 
-document.querySelector("#new-game").addEventListener("click", newGame);
+elements.newGame.addEventListener("click", newGame);
 
 newGame();

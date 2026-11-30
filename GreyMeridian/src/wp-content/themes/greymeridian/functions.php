@@ -37,18 +37,11 @@ function greymeridian_demo_assets() {
             ['greymeridian-site']
         );
 
-        wp_enqueue_script(
-            'greymeridian-game',
-            get_theme_file_uri($base . 'guessing-game/game.js'),
-            [],
-            null,
-            true
-        );
 
         wp_enqueue_script(
             'greymeridian-game-main',
             get_theme_file_uri($base . 'guessing-game/main.js'),
-            ['greymeridian-game'],
+            [],
             null,
             true
         );
@@ -84,7 +77,7 @@ function greymeridian_demo_assets() {
 add_action('wp_enqueue_scripts', 'greymeridian_demo_assets');
 
 function greymeridian_module_tag($tag, $handle) {
-    if ($handle === 'greymeridian-trail-main') {
+    if (in_array($handle, ['greymeridian-game-main', 'greymeridian-trail-main'], true)) {
         $processor = new WP_HTML_Tag_Processor($tag);
 
         if ($processor->next_tag('script')) {
