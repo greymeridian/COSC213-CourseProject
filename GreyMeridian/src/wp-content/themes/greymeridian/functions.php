@@ -81,3 +81,19 @@ function greymeridian_module_tag($tag, $handle) {
 }
 
 add_filter('script_loader_tag', 'greymeridian_module_tag', 10, 2);
+
+function greymeridian_widgets() {
+
+    register_sidebar([
+        'name'          => 'Footer Widgets',
+        'id'            => 'footer-widgets',
+        'description'   => 'Functional widgets displayed in the site footer.',
+        'before_widget' => '<section id="%1$s" class="footer-widget %2$s">',
+        'after_widget'  => '</section>',
+        'before_title'  => '<h2 class="widget-title">',
+        'after_title'   => '</h2>'
+    ]);
+
+}
+
+add_action('widgets_init', 'greymeridian_widgets');

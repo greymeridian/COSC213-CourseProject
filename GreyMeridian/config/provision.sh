@@ -139,3 +139,9 @@ ensure_menu_item "$CONTACT_ID" 8
 wp_cmd menu location assign "$MENU_ID" primary
 
 echo "GreyMeridian navigation provisioning complete."
+
+# Configure the functional footer widgets.
+
+CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+wp_cmd eval-file "$CONFIG_DIR/provision-widgets.php"

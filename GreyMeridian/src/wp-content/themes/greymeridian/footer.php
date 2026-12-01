@@ -1,4 +1,12 @@
     <footer class="site-footer">
+        <?php if (is_active_sidebar("footer-widgets")) : ?>
+
+            <div class="footer-widgets">
+                <?php dynamic_sidebar("footer-widgets"); ?>
+            </div>
+
+        <?php endif; ?>
+
         <nav class="social-links" aria-label="Social links">
             <a href="https://github.com/greymeridian"
                id="github-link"
