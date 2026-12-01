@@ -97,3 +97,26 @@ function greymeridian_widgets() {
 }
 
 add_action('widgets_init', 'greymeridian_widgets');
+
+function greymeridian_contact_assets() {
+    if (!is_page('contact')) {
+        return;
+    }
+
+    wp_enqueue_style(
+        'greymeridian-contact',
+        get_theme_file_uri('/assets/css/contact.css'),
+        ['greymeridian-site'],
+        filemtime(get_theme_file_path('/assets/css/contact.css'))
+    );
+
+    wp_enqueue_script(
+        'greymeridian-contact',
+        get_theme_file_uri('/assets/js/contact.js'),
+        [],
+        filemtime(get_theme_file_path('/assets/js/contact.js')),
+        true
+    );
+}
+
+add_action('wp_enqueue_scripts', 'greymeridian_contact_assets');

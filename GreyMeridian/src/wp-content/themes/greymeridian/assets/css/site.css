@@ -1147,26 +1147,6 @@ td {
     text-align: center;
 }
 
-/* Contact page */
-
-.contact-layout > section {
-    max-width: var(--reading-width);
-}
-
-.contact-layout form {
-    display: grid;
-    gap: var(--space-md);
-}
-
-.contact-layout form label {
-    display: block;
-}
-
-.contact-layout form button,
-.contact-layout form input[type="submit"] {
-    justify-self: start;
-}
-
 /* Post collections */
 
 .post-grid {

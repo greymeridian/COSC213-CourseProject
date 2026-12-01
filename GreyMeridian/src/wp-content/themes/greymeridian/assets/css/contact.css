@@ -1,0 +1,198 @@
+/* Contact layout */
+
+.contact-intro {
+    max-width: var(--reading-width);
+    margin-bottom: var(--space-xl);
+}
+
+.contact-grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+}
+
+.contact-alternatives {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.contact-panel {
+    min-width: 0;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    border-radius: var(--radius-md);
+}
+
+.contact-panel h2 {
+    margin-top: 0;
+}
+
+.contact-panel p {
+    color: var(--color-muted);
+}
+
+.contact-link {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    color: var(--color-link);
+    text-decoration: none;
+    transition: background var(--transition),
+                color var(--transition);
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+    background: var(--color-accent);
+    color: var(--color-heading);
+}
+
+.contact-fallback {
+    display: block;
+    width: fit-content;
+    margin-top: var(--space-sm);
+    font-size: 0.875rem;
+}
+
+/* Forminator integration */
+
+#main-content .contact-email .forminator-ui.forminator-custom-form {
+    margin: var(--space-lg) 0 0;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-row {
+    margin-bottom: var(--space-md);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-row-last {
+    margin-bottom: 0;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-label {
+    margin-bottom: var(--space-sm);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-required {
+    color: var(--color-error);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+:is(.forminator-input, .forminator-textarea) {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+:is(.forminator-input, .forminator-textarea):focus {
+    border-color: var(--color-focus);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-description {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-button-submit {
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-accent);
+    color: var(--color-heading);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-button-submit:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+}
+
+/* Submission and validation feedback */
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-response-message {
+    background: var(--color-surface-raised);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-response-message.forminator-success {
+    background: var(--color-surface-raised);
+    color: var(--color-success);
+    box-shadow: inset 3px 0 0 var(--color-success);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-response-message.forminator-success p {
+    color: var(--color-success);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-response-message.forminator-error {
+    background: var(--color-surface-raised);
+    color: var(--color-error);
+    box-shadow: inset 3px 0 0 var(--color-error);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+:is(.forminator-response-message.forminator-error p,
+    .forminator-error-message) {
+    background: transparent;
+    color: var(--color-error);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-response-message.forminator-loading {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-response-message.forminator-loading p {
+    color: var(--color-text);
+}
+
+#main-content .contact-email .forminator-ui.forminator-custom-form
+.forminator-has_error :is(.forminator-input, .forminator-textarea) {
+    border-color: var(--color-error);
+}
+
+/* Desktop layout */
+
+@media (min-width: 58rem) {
+    .contact-grid {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .contact-panel {
+        padding: var(--space-xl);
+    }
+}
