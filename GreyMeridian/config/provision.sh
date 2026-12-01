@@ -33,6 +33,11 @@ ensure_page() {
         return 1
     fi
 
+    if [[ "$(wp_cmd post get "$id" --field=post_title)" != "$title" ]]; then
+        wp_cmd post update "$id" --post_title="$title" >&2
+    fi
+
+
     if [[ "$(wp_cmd post get "$id" --field=post_status)" != "publish" ]]; then
         wp_cmd post update "$id" --post_status=publish >&2
     fi
@@ -54,11 +59,11 @@ fi
 
 # Register portfolio pages.
 HOME_ID=$(ensure_page "Home" "home")
-ABOUT_ID=$(ensure_page "About Us" "about")
+ABOUT_ID=$(ensure_page "About Me" "about")
 PROJECTS_ID=$(ensure_page "Projects" "projects")
 DEMOS_ID=$(ensure_page "Demos" "demos")
 JOURNAL_ID=$(ensure_page "Journal" "journal")
-CONTACT_ID=$(ensure_page "Contact Us" "contact")
+CONTACT_ID=$(ensure_page "Contact Me" "contact")
 
 # Register interactive application pages.
 GAME_ID=$(ensure_page \
