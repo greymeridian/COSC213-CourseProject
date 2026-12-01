@@ -145,3 +145,7 @@ echo "GreyMeridian navigation provisioning complete."
 CONFIG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 wp_cmd eval-file "$CONFIG_DIR/provision-widgets.php"
+
+# Configure the contact form.
+
+wp_cmd eval-file "$CONFIG_DIR/provision-contact.php"
