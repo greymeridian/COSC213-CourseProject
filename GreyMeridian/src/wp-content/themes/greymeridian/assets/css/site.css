@@ -1,3 +1,30 @@
+/* Self-hosted fonts */
+
+@font-face {
+    font-family: "Cinzel";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("../fonts/cinzel/cinzel-latin-variable.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-variable.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("../fonts/jetbrains-mono/jetbrains-mono-latin-variable.woff2") format("woff2");
+}
+
+
 /* Design tokens */
 
 :root {
@@ -578,41 +605,166 @@ td {
 
 /* Homepage */
 
-.home-layout > h1 {
-    padding-bottom: var(--space-lg);
-    border-bottom: 1px solid var(--color-border);
+.home-hero {
+    display: grid;
+    gap: var(--space-2xl);
+    align-items: center;
+    padding-bottom: var(--space-3xl);
 }
 
-.home-layout > p {
+.home-introduction {
+    min-width: 0;
+}
+
+.home-eyebrow {
+    margin-bottom: var(--space-md);
+    color: var(--color-link);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.home-introduction h1 {
+    margin-bottom: var(--space-lg);
+}
+
+.home-description {
     max-width: var(--reading-width);
+    color: var(--color-muted);
+    font-size: 1.125rem;
 }
 
-.home-layout > figure {
-    width: fit-content;
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
+}
+
+.home-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem var(--space-lg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transition),
+                border-color var(--transition),
+                color var(--transition);
+}
+
+.home-action-primary {
+    background: var(--color-accent);
+    color: var(--color-heading);
+}
+
+.home-action-primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-heading);
+}
+
+.home-action-secondary {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.home-action-secondary:hover {
+    background: var(--color-surface-raised);
+    border-color: var(--color-link);
+    color: var(--color-heading);
+}
+
+.home-portrait {
+    width: 100%;
+    max-width: 24rem;
+    margin: 0 auto;
     padding: var(--space-sm);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
 }
 
 .main-portrait {
-    width: 18rem;
-    max-width: 100%;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-.home-layout > figure figcaption {
-    text-align: center;
+.home-section {
+    padding-block: var(--space-2xl);
+    border-top: 1px solid var(--color-border);
 }
 
-.home-layout > ol {
+.home-focus-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+}
+
+.home-focus-card {
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+}
+
+.home-focus-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.home-focus-card h3 {
+    margin: var(--space-lg) var(--space-lg) var(--space-sm);
+}
+
+.home-focus-card p {
+    padding: 0 var(--space-lg) var(--space-lg);
+
+    margin-bottom: 0;
+    color: var(--color-muted);
+}
+
+.home-goals ol {
     max-width: var(--reading-width);
+    margin-bottom: 0;
 }
 
-.home-layout > ol li {
-    padding-block: var(--space-xs);
+.home-goals li {
+    padding-block: var(--space-sm);
 }
 
-.home-layout > ol li::marker {
+.home-goals li::marker {
     color: var(--color-link);
+    font-family: var(--font-mono);
+}
+
+@media (min-width: 38rem) {
+    .home-focus-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 58rem) {
+    .home-hero {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .home-portrait {
+        justify-self: end;
+        margin-inline: 0;
+    }
+
+    .home-focus-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 /* About page */
