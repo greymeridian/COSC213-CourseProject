@@ -8,6 +8,7 @@
 
 <body <?php body_class(); ?>>
     <?php wp_body_open(); ?>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="site-header">
         <div class="header-brand">

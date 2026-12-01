@@ -15,13 +15,13 @@ add_action('after_setup_theme', 'greymeridian_setup');
 function greymeridian_assets() {
     wp_enqueue_style(
         'greymeridian-style',
-        get_stylesheet_uri()
+        get_stylesheet_uri(), [], filemtime(get_stylesheet_directory() . "/style.css")
     );
 
     wp_enqueue_style(
         'greymeridian-site',
         get_theme_file_uri('/assets/css/site.css'),
-        ['greymeridian-style']
+        ['greymeridian-style'], filemtime(get_theme_file_path('/assets/css/site.css'))
     );
 }
 
@@ -34,7 +34,7 @@ function greymeridian_demo_assets() {
         wp_enqueue_style(
             'greymeridian-guessing-game',
             get_theme_file_uri('/assets/css/guessing-game.css'),
-            ['greymeridian-site']
+            ['greymeridian-site'], filemtime(get_theme_file_path('/assets/css/guessing-game.css'))
         );
 
 
@@ -48,6 +48,11 @@ function greymeridian_demo_assets() {
     }
 
     if (is_page_template('templates/trail-explorer.php')) {
+        wp_enqueue_style(
+            'greymeridian-trail-explorer',
+            get_theme_file_uri('/assets/css/trail-explorer.css'),
+            ['greymeridian-site'], filemtime(get_theme_file_path('/assets/css/trail-explorer.css'))
+        );
 
 
         wp_enqueue_script(

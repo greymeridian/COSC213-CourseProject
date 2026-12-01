@@ -1,4 +1,4 @@
-    <main class="trail-explorer">
+    <main id="main-content" class="trail-explorer">
         <h1>Okanagan Trail Explorer</h1>
 
         <ul class="trail-overview">

@@ -1,42 +1,64 @@
-/* Provided. Lab 2 and 3 were the CSS labs — this is here so the game
-   looks presentable while you concentrate on the JavaScript. */
-:root { --brand:#1b7f5a; --ink:#12181f; --muted:#6b7885; --line:#dce1e6; }
-*, *::before, *::after { box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; line-height:1.6; color:var(--ink);
-       margin:0; background:#fff; }
-main { max-width:32rem; margin:0 auto; padding:2rem 1rem; }
-h1 { font-size:1.6rem; }
-.word { font-family: ui-monospace, Consolas, monospace; font-size:2.4rem;
-        letter-spacing:.35rem; margin:1.5rem 0 .5rem; }
-.status { color:var(--muted); min-height:1.5em; }
-.result { font-weight:600; min-height:1.5em; }
-label { display:block; font-weight:600; margin-top:1rem; }
-input { padding:.5rem; font-size:1.2rem; width:4rem; text-align:center;
-        border:1px solid var(--muted); border-radius:6px; }
-button { padding:.5rem 1rem; font-size:1rem; border-radius:6px;
-         border:1px solid var(--brand); background:var(--brand); color:#fff;
-         cursor:pointer; margin-left:.4rem; }
-button#new-game { background:#fff; color:var(--brand); }
-input:focus, button:focus { outline:3px solid var(--brand); outline-offset:2px; }
-
-/* Restore portfolio styling for footer buttons */
-footer button {
-    background: var(--primary-color);
-    color: white;
-    border: none;
-    margin-left: 0;
+.guessing-game {
+    text-align: center;
 }
 
-footer button a {
-    color: white;
-    text-decoration: none;
+#main-content.guessing-game {
+    max-width: 38rem;
 }
 
-footer button a:hover {
-    text-decoration: underline;
+.guessing-game .word {
+    margin-block: var(--space-xl);
+    padding: var(--space-lg);
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-bottom: 2px solid var(--color-accent);
+
+    color: var(--color-heading);
+    font-family: var(--font-mono);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    letter-spacing: 0.2em;
+    overflow-wrap: anywhere;
 }
 
-footer button:focus-visible {
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
+.guessing-game .status {
+    min-height: 1.7em;
+    color: var(--color-muted);
+}
+
+.guessing-game .result {
+    min-height: 1.7em;
+    color: var(--color-heading);
+    font-weight: 600;
+}
+
+.guessing-game fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+}
+
+.guessing-game label {
+    flex-basis: 100%;
+}
+
+.guessing-game #guess {
+    width: 4rem;
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.guessing-game #new-game {
+    background: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+
+.guessing-game #new-game:hover {
+    background: var(--color-surface-raised);
+    border-color: var(--color-link);
 }
