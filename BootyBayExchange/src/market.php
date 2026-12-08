@@ -466,7 +466,13 @@ require __DIR__ . '/includes/header.php';
                                 <?php endif; ?>
 
                                 <strong>
-                                    <?= escape(itemName($row)) ?>
+                                    <a href="/history.php?<?= escape(http_build_query([
+                                        'variant' => $row['variant_id'],
+                                        'market' => $marketId,
+                                        'type' => $listingType
+                                    ])) ?>">
+                                        <?= escape(itemName($row)) ?>
+                                    </a>
                                 </strong>
 
                                 <div class="muted">
