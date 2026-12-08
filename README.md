@@ -19,7 +19,7 @@ Both websites are intended to remain functional and continue development beyond 
 
 ## Part 1: GreyMeridian (Personal Portfolio)
 
-The individual portion of this project will involve migrating and adapting my existing personal portfolio, originally developed for COSC 219, into a WordPress-based website hosted on a LAMP server.
+The individual portion of this project involved migrating and adapting my existing personal portfolio, originally developed for COSC 219, into a WordPress-based website hosted on a LAMP server.
 
 The objective is to build upon the existing portfolio's design, content, and functionality while integrating WordPress as a content management system.
 
@@ -31,7 +31,7 @@ GreyMeridian is intended to serve as a permanent personal and professional portf
 
 
 
-### Planned Features
+### Features and Project Scope
 
 - Migration of existing portfolio content and styling.
 - Customized WordPress theme.
@@ -42,12 +42,12 @@ GreyMeridian is intended to serve as a permanent personal and professional portf
 - Customized widgets and content blocks.
 - Integration of a self-researched WordPress plugin or feature.
 - Dedicated MySQL database.
-- Custom registered domain name.
+- Dedicated FreeDNS subdomain.
 - HTTPS deployment with automatic HTTP-to-HTTPS redirection.
 
 **Project title:** GreyMeridian
-**Live website:** TBD
-**Development status:** Planning
+**Live website:** https://greymeridian.twilightparadox.com/
+**Development status:** Deployed — December 8, 2026
 
 ## Part 2: Booty Bay Exchange (BBX)
 
@@ -61,7 +61,7 @@ Auction house and item data will be retrieved through Blizzard's Battle.net API,
 
 Rather than simply displaying auction listings, Booty Bay Exchange aims to help players make informed purchasing, selling, and crafting decisions through historical market analysis and personalized trading tools.
 
-### Planned Application Features
+### Application Features
 
 #### Auction House Monitoring
 
@@ -101,7 +101,7 @@ Rather than simply displaying auction listings, Booty Bay Exchange aims to help 
 - Upload transaction screenshots.
 - Generate personal trading performance summaries.
 
-### Planned Technical Features
+### Technical Features
 
 - Normalized relational database schema.
 - Primary and foreign key constraints.
@@ -125,15 +125,15 @@ Rather than simply displaying auction listings, Booty Bay Exchange aims to help 
 
 ### Self-Researched Technical Features
 
-The primary self-researched component of Booty Bay Exchange will be external REST API integration and automated market data collection.
+The primary self-researched component of Booty Bay Exchange is external REST API integration and automated market data collection.
 
-This will involve researching and implementing:
+This involved researching and implementing:
 
 - Battle.net API authentication using OAuth 2.0.
 - Retrieval and processing of auction house data.
-- Automated background execution using Linux cron.
+- Automated background execution using systemd services and timers.
 - Efficient storage and aggregation of historical market data.
-- API error handling and rate limit management.
+- API error handling and conditional HTTP requests.
 - Interactive visualization of historical market statistics.
 
 ### Future Development
@@ -150,8 +150,27 @@ Following completion of the course, Booty Bay Exchange may be expanded to includ
 - Additional regional market support.
 
 **Project title:** Booty Bay Exchange (BBX)
-**Live website:** TBD
-**Development status:** Planning
+**Live website:** https://bootybayexchange.strangled.net/
+**Development status:** Deployed — December 8, 2026
+
+## Current Deployment Status
+
+Both websites were deployed successfully on December 8, 2026.
+
+Booty Bay Exchange uses conditional HTTP requests to avoid processing
+unchanged auction inventories. A systemd timer schedules sequential
+collection across the supported markets, with a one-minute interval
+between completed collection cycles. A disk-space check prevents new
+collection operations from starting when available storage falls below
+5 GiB.
+
+The initial automated collection cycle was started successfully.
+Sustained collection performance and long-term storage growth remain
+subject to monitoring.
+
+GreyMeridian's Journal is available but has not yet been populated.
+Contact form submissions are stored through Forminator; outbound
+email delivery has not been configured.
 
 ## Technology Stack
 
@@ -169,9 +188,9 @@ Following completion of the course, Booty Bay Exchange may be expanded to includ
 | JSON                        | Structured API data exchange                     |
 | REST API                    | External game and market data retrieval          |
 | OAuth 2.0                   | External API authentication                      |
-| Battle.net API              | Planned auction house and item data source       |
+| Battle.net API              | Auction house and item data source       |
 | cURL                        | Server-side HTTP requests                        |
-| Cron                        | Automated data collection                        |
+| systemd                        | Automated data collection                        |
 | Google Cloud Compute Engine | Cloud hosting                                    |
 | FreeDNS                     | Application domain name resolution               |
 | Custom domain               | Professional portfolio domain                    |
@@ -180,13 +199,13 @@ Following completion of the course, Booty Bay Exchange may be expanded to includ
 
 ## Deployment Architecture
 
-Both websites are planned to operate on a shared Google Cloud Compute Engine instance using separate Apache name-based virtual hosts.
+Both websites operate on a shared Google Cloud Compute Engine instance using separate Apache name-based virtual hosts.
 
-GreyMeridian will use a custom registered domain name, while Booty Bay Exchange will use an existing FreeDNS subdomain.
+Both websites use dedicated FreeDNS subdomains.
 
-Each website will maintain its own document root, MySQL database, and dedicated database user.
+Each website maintains its own document root, MySQL database, and dedicated database user.
 
-The server will use a reserved static external IPv4 address, with HTTP and HTTPS traffic permitted through the GCP firewall. MySQL will remain inaccessible from the public internet.
+The server uses the reserved static external IPv4 address `136.67.16.140`, with HTTP and HTTPS traffic permitted through the GCP firewall. MySQL will remain inaccessible from the public internet.
 
 ### Server Infrastructure
 
@@ -203,38 +222,63 @@ The server will use a reserved static external IPv4 address, with HTTP and HTTPS
 | Region           | us-west1                       |
 | Web server       | Apache HTTP Server             |
 | Database server  | MySQL                          |
-| PHP execution    | Native Apache PHP module       |
+| PHP execution    | Dockerized Apache and PHP       |
 | SSL/TLS          | Let's Encrypt / Certbot        |
+
+### Containerized Deployment
+
+Both applications run in separate Docker containers behind the native
+Apache HTTP Server. Apache terminates HTTPS connections and forwards
+requests to the appropriate application container.
+
+| Application | Internal HTTP endpoint |
+| --- | --- |
+| GreyMeridian | 127.0.0.1:8081 |
+| Booty Bay Exchange | 127.0.0.1:8082 |
+
+Both applications connect to the native MySQL server through its Unix
+domain socket using separate database accounts. Application container
+ports and MySQL are not exposed on public interfaces.
 
 ### Booty Bay Exchange Data Collection
 
-Market data collection will operate independently of incoming website requests.
+Market data collection operates independently of incoming website requests.
 
-Scheduled PHP scripts will retrieve auction house data from the Battle.net API, process the returned JSON responses, aggregate market statistics, and store historical observations in MySQL.
+Scheduled PHP scripts retrieve auction house data from the Battle.net API, process the returned JSON responses, aggregate market statistics, and store historical observations in MySQL.
 
-The web application will retrieve stored market information from MySQL rather than repeatedly querying the external API for individual page requests.
+The web application retrieves stored market information from MySQL rather than repeatedly querying the external API for individual page requests.
 
-Historical data will primarily consist of aggregated item-level market statistics to limit database growth and resource consumption.
+Historical data consists of aggregated item-variant market observations. Only changed statistics and availability transitions are recorded after the initial observation. Live inventory tables retain only the latest inventory for each market and listing type. Prices are stored as integer copper values and displayed as gold, silver, and copper.
 
-## Planned Repository Structure
+## Repository Structure
 
-```
+```text
 COSC213-CourseProject/
 ├── .gitignore
 ├── README.md
 ├── GreyMeridian/
 │   ├── README.md
+│   ├── config/
 │   └── src/
-│       ├── assets/
-│       └── css/
+│       └── wp-content/
+│           └── themes/
+│               └── greymeridian/
 └── BootyBayExchange/
     ├── README.md
-    └── src/
-        ├── assets/
-        └── css/
+    ├── .env.example
+    ├── Dockerfile
+    ├── compose.yaml
+    ├── config/
+    ├── database/
+    │   └── migrations/
+    ├── src/
+    │   ├── assets/
+    │   ├── css/
+    │   ├── includes/
+    │   └── scripts/
+    └── storage/
+        └── uploads/
 ```
-
-The repository structure may evolve throughout development.
 
 ## Project Progress
 
@@ -248,7 +292,7 @@ The repository structure may evolve throughout development.
 - Certbot installation and integration
 - Static external IPv4 address verification
 - GCP firewall verification
-- Custom portfolio domain registration
+- Dedicated FreeDNS subdomain configuration
 - Production DNS configuration
 - Apache virtual host configuration
 - SSL/TLS certificate configuration
@@ -317,7 +361,7 @@ Displayed prices and quantities may not reflect instantaneous in-game market con
 
 Historical auction listing data represents advertised prices and available quantities rather than confirmed sales. Removed auction listings will not automatically be classified as completed transactions, as listings may also expire or be cancelled.
 
-API availability, supported endpoints, data retention requirements, and usage restrictions will be verified before production implementation.
+API availability and supported endpoints were tested during implementation. Long-term historical retention, API usage compliance, and database growth require continued review.
 
 ## Generative AI Declaration
 
