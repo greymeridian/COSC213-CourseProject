@@ -9,3 +9,7 @@
 # Booty Bay Exchange runtime files
 BootyBayExchange/src/uploads/*
 !BootyBayExchange/src/uploads/.gitkeep
+
+# Booty Bay Exchange private runtime attachments
+BootyBayExchange/storage/uploads/*
+!BootyBayExchange/storage/uploads/.gitkeep
