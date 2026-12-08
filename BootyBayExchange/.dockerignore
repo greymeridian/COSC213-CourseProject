@@ -1,0 +1,6 @@
+.env
+.env.*
+.git
+storage/
+*.sql
+*.tar.gz
