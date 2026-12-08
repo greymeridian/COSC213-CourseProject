@@ -84,7 +84,8 @@ class BlizzardClient
      */
     public function download(
         string $path,
-        string $namespace = 'dynamic'
+        string $namespace = 'dynamic',
+        ?string $ifModifiedSince = null
     ): array {
         if (!in_array($namespace, ['dynamic', 'static'], true)) {
             throw new InvalidArgumentException(
@@ -118,16 +119,23 @@ class BlizzardClient
         }
 
         $headers = [];
+        $requestHeaders = [
+            'Authorization: Bearer ' . $token,
+            'Accept: application/json'
+        ];
+
+        if ($ifModifiedSince !== null) {
+            $requestHeaders[] =
+                'If-Modified-Since: ' . $ifModifiedSince;
+        }
+
         $ch = curl_init($url);
 
         try {
             curl_setopt_array($ch, [
                 CURLOPT_FILE => $stream,
                 CURLOPT_ENCODING => '',
-                CURLOPT_HTTPHEADER => [
-                    'Authorization: Bearer ' . $token,
-                    'Accept: application/json'
-                ],
+                CURLOPT_HTTPHEADER => $requestHeaders,
                 CURLOPT_CONNECTTIMEOUT => 10,
                 CURLOPT_TIMEOUT => 120,
                 CURLOPT_HEADERFUNCTION =>

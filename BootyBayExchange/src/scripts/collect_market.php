@@ -54,9 +54,45 @@ try {
     echo "Market ID: $marketId\n";
     echo "Endpoint: $path\n";
 
-    $response = $client->download($path);
+    $latest = latestSourceTimestamp(
+        $connection,
+        $marketId,
+        $listingType
+    );
+
+    $ifModifiedSince = $latest === null
+        ? null
+        : gmdate(
+            'D, d M Y H:i:s',
+            strtotime($latest . ' UTC')
+        ) . ' GMT';
+
+    $response = $client->download(
+        $path,
+        'dynamic',
+        $ifModifiedSince
+    );
 
     try {
+        if ($response['status'] === 304) {
+            if ($latest === null) {
+                throw new RuntimeException(
+                    'Unexpected HTTP 304 without a stored snapshot.'
+                );
+            }
+
+            echo "Source timestamp: $latest UTC\n";
+            echo "Status: unchanged\n";
+            echo "Statistics inserted: 0\n";
+
+            printf(
+                "Execution time: %.2f seconds\n",
+                microtime(true) - $start
+            );
+
+            return;
+        }
+
         if ($response['status'] !== 200) {
             throw new RuntimeException(
                 'API returned HTTP ' . $response['status']

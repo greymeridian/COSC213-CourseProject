@@ -89,6 +89,32 @@ function findSnapshot(
 }
 
 /**
+ * Retrieves the newest stored source timestamp for a market.
+ */
+function latestSourceTimestamp(
+    mysqli $connection,
+    int $marketId,
+    string $listingType
+): ?string {
+    $stmt = $connection->prepare(
+        'SELECT source_modified_at
+         FROM market_snapshots
+         WHERE market_id = ?
+         AND listing_type = ?
+         ORDER BY source_modified_at DESC
+         LIMIT 1'
+    );
+
+    $stmt->bind_param('is', $marketId, $listingType);
+    $stmt->execute();
+
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    return $row['source_modified_at'] ?? null;
+}
+
+/**
  * Persists one complete inventory snapshot atomically.
  *
  * Existing item metadata is preserved.
