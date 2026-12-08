@@ -1,2 +1,11 @@
 
 .DS_Store
+
+# Environment configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Booty Bay Exchange runtime files
+BootyBayExchange/src/uploads/*
+!BootyBayExchange/src/uploads/.gitkeep
