@@ -1,0 +1,11 @@
+[Unit]
+Description=Continuous Booty Bay Exchange market collection
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+AccuracySec=10s
+Unit=bootybayexchange-collector.service
+
+[Install]
+WantedBy=timers.target

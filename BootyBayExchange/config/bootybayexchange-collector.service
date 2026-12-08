@@ -1,0 +1,14 @@
+[Unit]
+Description=Booty Bay Exchange market collector
+Requires=docker.service mysql.service
+After=docker.service mysql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/rlorette/docker/bootybayexchange
+ExecStart=/usr/bin/bash /home/rlorette/docker/bootybayexchange/config/collect-markets.sh
+TimeoutStartSec=infinity
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
