@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/market_history.php';
 
 /**
  * Converts the API Last-Modified header to a UTC database timestamp.
@@ -158,6 +159,31 @@ function persistMarket(
             throw new RuntimeException('Unknown market.');
         }
 
+        $latest = latestSourceTimestamp(
+            $connection,
+            $marketId,
+            $listingType
+        );
+
+        if ($latest !== null && $sourceModifiedAt < $latest) {
+            throw new RuntimeException(
+                'Received an older market inventory.'
+            );
+        }
+
+        $previousSnapshot = $latest === null
+            ? null
+            : findSnapshot(
+                $connection,
+                $marketId,
+                $listingType,
+                $latest
+            );
+
+        $previousSnapshotId = (int) (
+            $previousSnapshot['snapshot_id'] ?? 0
+        );
+
         $existing = findSnapshot(
             $connection,
             $marketId,
@@ -284,7 +310,7 @@ function persistMarket(
             $variantId = $connection->insert_id;
 
             $statistics->bind_param(
-                'iiiiiidddd',
+                'iiiiiiiiii',
                 $snapshotId,
                 $variantId,
                 $group['listing_count'],
@@ -311,6 +337,30 @@ function persistMarket(
                 'Persisted variant count does not match aggregation.'
             );
         }
+
+        recordMarketHistory(
+            $connection,
+            $snapshotId,
+            $previousSnapshotId
+        );
+
+        // Historical observations are now stored independently.
+        $delete = $connection->prepare(
+            'DELETE FROM market_snapshots
+             WHERE market_id = ?
+               AND listing_type = ?
+               AND snapshot_id <> ?'
+        );
+
+        $delete->bind_param(
+            'isi',
+            $marketId,
+            $listingType,
+            $snapshotId
+        );
+
+        $delete->execute();
+        $delete->close();
 
         $connection->commit();
 

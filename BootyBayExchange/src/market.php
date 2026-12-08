@@ -6,6 +6,15 @@ require_once __DIR__ . '/includes/bootstrap.php';
 require_once __DIR__ . '/includes/market.php';
 
 $connection = db();
+
+$connection->query(
+    'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ'
+);
+
+$connection->begin_transaction(
+    MYSQLI_TRANS_START_READ_ONLY
+    | MYSQLI_TRANS_START_WITH_CONSISTENT_SNAPSHOT
+);
 $markets = getMarkets();
 
 $marketIds = array_map(
@@ -262,6 +271,8 @@ $queryParams = [
 ];
 
 $pageTitle = 'Market Browser';
+
+$connection->commit();
 
 require __DIR__ . '/includes/header.php';
 ?>

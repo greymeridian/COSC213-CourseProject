@@ -7,6 +7,15 @@ require_once __DIR__ . '/includes/market.php';
 
 $connection = db();
 
+$connection->query(
+    'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ'
+);
+
+$connection->begin_transaction(
+    MYSQLI_TRANS_START_READ_ONLY
+    | MYSQLI_TRANS_START_WITH_CONSISTENT_SNAPSHOT
+);
+
 $variantId = filter_input(
     INPUT_GET,
     'variant',
@@ -92,30 +101,42 @@ if ($item === null || $market === null) {
 }
 
 $stmt = $connection->prepare(
-    'SELECT s.source_modified_at,
-            COALESCE(st.listing_count, 0) AS listing_count,
-            COALESCE(st.total_quantity, 0) AS total_quantity,
-            COALESCE(st.priced_quantity, 0) AS priced_quantity,
-            st.min_price,
-            st.max_price,
-            st.median_price,
-            st.average_price
-     FROM market_snapshots s
-     LEFT JOIN market_statistics st
-         ON s.snapshot_id = st.snapshot_id
-        AND st.variant_id = ?
-     WHERE s.market_id = ?
-       AND s.listing_type = ?
-       AND s.source_modified_at >=
+    'SELECT source_modified_at,
+            listing_count,
+            total_quantity,
+            priced_quantity,
+            min_price,
+            max_price,
+            median_price,
+            average_price
+     FROM market_history
+     WHERE variant_id = ?
+       AND market_id = ?
+       AND listing_type = ?
+       AND source_modified_at >= COALESCE(
+           (
+               SELECT MAX(previous.source_modified_at)
+               FROM market_history previous
+               WHERE previous.variant_id = ?
+                 AND previous.market_id = ?
+                 AND previous.listing_type = ?
+                 AND previous.source_modified_at <
+                     UTC_TIMESTAMP() - INTERVAL ? DAY
+           ),
            UTC_TIMESTAMP() - INTERVAL ? DAY
-     ORDER BY s.source_modified_at ASC'
+       )
+     ORDER BY source_modified_at ASC'
 );
 
 $stmt->bind_param(
-    'iisi',
+    'iisiisii',
     $variantId,
     $marketId,
     $listingType,
+    $variantId,
+    $marketId,
+    $listingType,
+    $days,
     $days
 );
 
@@ -205,7 +226,25 @@ for ($index = 1; $index < count($history); $index++) {
 
 $chartData = [];
 
-foreach ($history as $entry) {
+$chartHistory = $history;
+$liveSnapshot = getLatestSnapshot($marketId, $listingType);
+
+if ($chartHistory !== [] && $liveSnapshot !== null) {
+    $last = $chartHistory[array_key_last($chartHistory)];
+
+    if (
+        $liveSnapshot['source_modified_at']
+        > $last['source_modified_at']
+    ) {
+        // Extend the chart without creating a historical record.
+        $last['source_modified_at'] =
+            $liveSnapshot['source_modified_at'];
+
+        $chartHistory[] = $last;
+    }
+}
+
+foreach ($chartHistory as $entry) {
     $point = [
         'timestamp' => $entry['source_modified_at'],
         'quantity' => (int) $entry['total_quantity'],
@@ -217,13 +256,15 @@ foreach ($history as $entry) {
 
         $point[$metric] = $price === null
             ? null
-            : (float) $price / 10000;
+            : (int) $price;
     }
 
     $chartData[] = $point;
 }
 
 $pageTitle = itemName($item) . ' — Market History';
+
+$connection->commit();
 
 require __DIR__ . '/includes/header.php';
 ?>

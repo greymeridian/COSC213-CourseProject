@@ -230,3 +230,15 @@ th {
     height: 280px;
     cursor: crosshair;
 }
+
+.money-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.money-fields input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}

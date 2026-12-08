@@ -32,7 +32,7 @@ function normalizeVariant(array $item): array
 /**
  * Returns the quantity-weighted median unit price.
  */
-function weightedMedian(array $prices, int $quantity): ?float
+function weightedMedian(array $prices, int $quantity): ?int
 {
     if ($quantity === 0) {
         return null;
@@ -50,11 +50,15 @@ function weightedMedian(array $prices, int $quantity): ?float
         $position += $weight;
 
         if ($lowerPrice === null && $position >= $lower) {
-            $lowerPrice = (float) $price;
+            $lowerPrice = (int) $price;
         }
 
         if ($position >= $upper) {
-            return ($lowerPrice + (float) $price) / 2;
+            $difference = (int) $price - $lowerPrice;
+
+            return $lowerPrice
+                + intdiv($difference, 2)
+                + ($difference % 2);
         }
     }
 
@@ -151,6 +155,14 @@ function aggregateMarket($stream, string $listingType): array
         if (is_int($price) && $price > 0) {
             $group['priced_listing_count']++;
             $group['priced_quantity'] += $quantity;
+            $remaining = PHP_INT_MAX - $group['price_total'];
+
+            if ($price > intdiv($remaining, $quantity)) {
+                throw new OverflowException(
+                    'Weighted price total exceeds integer capacity.'
+                );
+            }
+
             $group['price_total'] += $price * $quantity;
 
             $group['prices'][$price] =
@@ -178,9 +190,19 @@ function aggregateMarket($stream, string $listingType): array
             $quantity
         );
 
-        $group['average_price'] = $quantity > 0
-            ? $group['price_total'] / $quantity
-            : null;
+        $group['average_price'] = null;
+
+        if ($quantity > 0) {
+            $total = $group['price_total'];
+            $average = intdiv($total, $quantity);
+            $remainder = $total % $quantity;
+
+            $threshold = intdiv($quantity, 2)
+                + ($quantity % 2);
+
+            $group['average_price'] = $average
+                + ($remainder >= $threshold ? 1 : 0);
+        }
 
         unset($group['prices'], $group['price_total']);
     }

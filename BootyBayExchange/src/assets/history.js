@@ -15,9 +15,14 @@ function createHistoryChart(canvasId, selectId, detailId, isPrice) {
 
     function formatValue(value) {
         if (isPrice) {
-            return value.toLocaleString(undefined, {
-                maximumFractionDigits: 4
-            }) + "g";
+            const copper = Math.round(value);
+            const gold = Math.floor(copper / 10000);
+            const silver = Math.floor((copper % 10000) / 100);
+            const remainder = copper % 100;
+
+            return gold.toLocaleString() + "g "
+                + silver + "s "
+                + remainder + "c";
         }
 
         return value.toLocaleString();
@@ -56,7 +61,7 @@ function createHistoryChart(canvasId, selectId, detailId, isPrice) {
         }
 
         const padding = {
-            left: 85,
+            left: 140,
             right: 20,
             top: 20,
             bottom: 40
@@ -117,14 +122,10 @@ function createHistoryChart(canvasId, selectId, detailId, isPrice) {
         context.beginPath();
 
         let connected = false;
+        let previousY = null;
 
         historyData.forEach((entry, index) => {
             const value = entry[metric];
-
-            if (!Number.isFinite(value)) {
-                connected = false;
-                return;
-            }
 
             const x = padding.left + (
                 timeRange === 0
@@ -133,17 +134,29 @@ function createHistoryChart(canvasId, selectId, detailId, isPrice) {
                         / timeRange * plotWidth
             );
 
+            if (Number.isFinite(value) === false) {
+                if (connected) {
+                    context.lineTo(x, previousY);
+                }
+
+                connected = false;
+                previousY = null;
+                return;
+            }
+
             const y = padding.top
                 + plotHeight
                 - (value - minimum) / range * plotHeight;
 
             if (connected) {
+                context.lineTo(x, previousY);
                 context.lineTo(x, y);
             } else {
                 context.moveTo(x, y);
             }
 
             connected = true;
+            previousY = y;
 
             points.push({
                 x,

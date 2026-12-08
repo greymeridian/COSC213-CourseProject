@@ -52,49 +52,6 @@ if ($tradeId) {
 
 $returnUrl = '/trade.php' . ($tradeId ? '?id=' . $tradeId : '');
 
-/**
- * Converts decimal gold into integer copper.
- */
-function parseTradeMoney(mixed $value): int
-{
-    if (
-        !is_string($value) ||
-        !preg_match('/^\d{1,7}(?:\.\d{1,4})?$/D', $value)
-    ) {
-        throw new InvalidArgumentException('Invalid monetary amount.');
-    }
-
-    $parts = explode('.', $value, 2);
-
-    $gold = (int) $parts[0];
-    $fraction = (int) str_pad($parts[1] ?? '', 4, '0');
-
-    if ($gold > 1000000) {
-        throw new InvalidArgumentException(
-            'Monetary amount exceeds the supported limit.'
-        );
-    }
-
-    return toCopper(
-        $gold,
-        intdiv($fraction, 100),
-        $fraction % 100
-    );
-}
-
-function tradeMoneyInput(int|string $value): string
-{
-    $copper = (int) $value;
-
-    return intdiv($copper, 10000)
-        . '.'
-        . str_pad(
-            (string) ($copper % 10000),
-            4,
-            '0',
-            STR_PAD_LEFT
-        );
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requirePost();
@@ -138,12 +95,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     );
                 }
 
-                $unitPrice = parseTradeMoney(
-                    $_POST['unit_price'] ?? ''
+                $unitPrice = parseMoneyFields(
+                    $_POST['unit_price'] ?? null,
+                    1000000
                 );
 
-                $fees = parseTradeMoney(
-                    $_POST['fees'] ?? '0'
+                $fees = parseMoneyFields(
+                    $_POST['fees'] ?? null,
+                    1000000
                 );
 
                 $notes = is_string($_POST['notes'] ?? null)
@@ -556,25 +515,25 @@ require __DIR__ . '/includes/header.php';
 
         <div class="form-group">
 
-            <label for="unit_price">Unit price (gold)</label>
+            <strong>Unit price</strong>
 
-            <input type="number" id="unit_price" name="unit_price"
-                   min="0" max="1000000.9999" step="0.0001"
-                   value="<?= escape(
-                       tradeMoneyInput($trade['unit_price'])
-                   ) ?>" required>
+            <?php moneyFields(
+                'unit_price',
+                $trade['unit_price'],
+                1000000
+            ); ?>
 
         </div>
 
         <div class="form-group">
 
-            <label for="fees">Total transaction fees (gold)</label>
+            <strong>Total transaction fees</strong>
 
-            <input type="number" id="fees" name="fees"
-                   min="0" max="1000000.9999" step="0.0001"
-                   value="<?= escape(
-                       tradeMoneyInput($trade['fees'])
-                   ) ?>" required>
+            <?php moneyFields(
+                'fees',
+                $trade['fees'],
+                1000000
+            ); ?>
 
         </div>
 

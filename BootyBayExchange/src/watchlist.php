@@ -49,67 +49,6 @@ $marketIds = array_map(
 
 $preferredMarket = getPreferredMarket($accountId) ?? 19;
 
-/**
- * Converts an optional decimal gold amount to integer copper.
- */
-function parseTarget(mixed $value): ?int
-{
-    if ($value === '') {
-        return null;
-    }
-
-    if (
-        !is_string($value) ||
-        !preg_match('/^\d{1,10}(?:\.\d{1,4})?$/D', $value)
-    ) {
-        throw new InvalidArgumentException(
-            'Enter a valid non-negative gold amount.'
-        );
-    }
-
-    $parts = explode('.', $value, 2);
-
-    $gold = (int) $parts[0];
-
-    $fraction = (int) str_pad(
-        $parts[1] ?? '',
-        4,
-        '0'
-    );
-
-    if ($gold > 1000000000) {
-        throw new InvalidArgumentException(
-            'Price target exceeds the supported limit.'
-        );
-    }
-
-    return toCopper(
-        $gold,
-        intdiv($fraction, 100),
-        $fraction % 100
-    );
-}
-
-/**
- * Converts stored copper into an editable gold amount.
- */
-function targetInput(int|string|null $value): string
-{
-    if ($value === null) {
-        return '';
-    }
-
-    $copper = (int) $value;
-
-    return intdiv($copper, 10000)
-        . '.'
-        . str_pad(
-            (string) ($copper % 10000),
-            4,
-            '0',
-            STR_PAD_LEFT
-        );
-}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     requirePost();
@@ -159,12 +98,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         if (in_array($action, ['add', 'update'], true)) {
-            $buyTarget = parseTarget(
-                $_POST['buy_target'] ?? ''
+            $buyTarget = parseMoneyFields(
+                $_POST['buy_target'] ?? [],
+                1000000000,
+                true
             );
 
-            $sellTarget = parseTarget(
-                $_POST['sell_target'] ?? ''
+            $sellTarget = parseMoneyFields(
+                $_POST['sell_target'] ?? [],
+                1000000000,
+                true
             );
 
             $notes = is_string($_POST['notes'] ?? null)
@@ -532,23 +475,25 @@ require __DIR__ . '/includes/header.php';
 
                     <div class="form-group">
 
-                        <label for="buy_target">Buy target (gold)</label>
+                        <strong>Buy target</strong>
 
-                        <input type="number" id="buy_target"
-                               name="buy_target" min="0"
-                               max="1000000000.9999"
-                               step="0.0001">
+                        <?php moneyFields(
+                            'buy_target',
+                            null,
+                            1000000000
+                        ); ?>
 
                     </div>
 
                     <div class="form-group">
 
-                        <label for="sell_target">Sell target (gold)</label>
+                        <strong>Sell target</strong>
 
-                        <input type="number" id="sell_target"
-                               name="sell_target" min="0"
-                               max="1000000000.9999"
-                               step="0.0001">
+                        <?php moneyFields(
+                            'sell_target',
+                            null,
+                            1000000000
+                        ); ?>
 
                     </div>
 
@@ -623,8 +568,8 @@ require __DIR__ . '/includes/header.php';
 
                     <?php if (
                         $entry['buy_target'] !== null &&
-                        (float) $entry['minimum_price']
-                            <= (float) $entry['buy_target']
+                        (int) $entry['minimum_price']
+                            <= (int) $entry['buy_target']
                     ): ?>
 
                         <p class="success">Buy target reached.</p>
@@ -633,8 +578,8 @@ require __DIR__ . '/includes/header.php';
 
                     <?php if (
                         $entry['sell_target'] !== null &&
-                        (float) $entry['minimum_price']
-                            >= (float) $entry['sell_target']
+                        (int) $entry['minimum_price']
+                            >= (int) $entry['sell_target']
                     ): ?>
 
                         <p class="success">Sell target reached.</p>
@@ -680,31 +625,25 @@ require __DIR__ . '/includes/header.php';
 
                         <div class="form-group">
 
-                            <label>
-                                Buy target (gold)
+                            <strong>Buy target</strong>
 
-                                <input type="number" name="buy_target"
-                                       min="0" max="1000000000.9999"
-                                       step="0.0001"
-                                       value="<?= escape(
-                                           targetInput($entry['buy_target'])
-                                       ) ?>">
-                            </label>
+                            <?php moneyFields(
+                                'buy_target',
+                                $entry['buy_target'],
+                                1000000000
+                            ); ?>
 
                         </div>
 
                         <div class="form-group">
 
-                            <label>
-                                Sell target (gold)
+                            <strong>Sell target</strong>
 
-                                <input type="number" name="sell_target"
-                                       min="0" max="1000000000.9999"
-                                       step="0.0001"
-                                       value="<?= escape(
-                                           targetInput($entry['sell_target'])
-                                       ) ?>">
-                            </label>
+                            <?php moneyFields(
+                                'sell_target',
+                                $entry['sell_target'],
+                                1000000000
+                            ); ?>
 
                         </div>
 
