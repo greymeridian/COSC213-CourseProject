@@ -20,7 +20,7 @@ $flash = getFlash();
 <header class="site-header">
     <div class="container">
         <a class="site-title" href="/">Booty Bay Exchange</a>
-        <p class="tagline">Every copper counts.</p>
+        <p class="tagline">Time is money, friend!</p>
 
         <nav aria-label="Main navigation">
             <a href="/">Home</a>
